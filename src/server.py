@@ -50,7 +50,7 @@ class Handler(BaseHTTPRequestHandler):
         seconds = time.perf_counter() - start
         route = self.path if self.path in ROUTES else "unmatched"
         DURATION.labels("GET", route).observe(seconds)
-                REQUESTS.labels("GET", route, str(code)).inc()
+        REQUESTS.labels("GET", route, str(code)).inc()
         
         print(json.dumps({"level": "info", "msg": "request", "method": "GET", "route": route,
                           "status": code, "duration_s": round(seconds, 4)}), flush=True)
